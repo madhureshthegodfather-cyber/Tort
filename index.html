@@ -1559,12 +1559,93 @@ body.b92.s92p #tb92{display:block;margin:0 0 8px;padding:10px 12px;border-radius
 #tcard .tc-b.r2{flex-wrap:wrap}#tcard .tc-b.r2 .gb{flex:1 1 40%}#tcard .tc-b.r2 .tc-nv{flex:1 1 100%;font-size:12px}
 #tcard .gb.ex{background:transparent;border:1px solid rgba(255,255,255,.28)}
 </style>
+<style id="v96css">
+/* v96: the deep-model canvas sits at the SAME layer as the body canvas (it was z-index 3 = above the deck, its label, tag pins) */
+.dpglb83{z-index:1}
+body[data-tab=planmode] .stage .dpglb83{z-index:0}
+/* v96: on desktop the empty area beside the patient card(s) belongs to the 3D body: drag to rotate, tap a muscle to tag it */
+@media (min-width:1101px){
+body.fmWide .stage.pan66:not(.wiped) .fcwork{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none}
+body.fmWide .stage.pan66:not(.wiped) .fcwork>*{pointer-events:auto}
+body.fmWide .stage.pan66:not(.wiped) .fcs{pointer-events:none}
+body.fmWide .stage.pan66:not(.wiped) .fcs>*{pointer-events:auto}
+}
+</style>
 </head><body>
+<div id="sp96" aria-hidden="true"><style>
+#sp96{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#14201b 0%,#0a0a0c 62%);animation:sp96out .55s 4.9s both;overflow:hidden;cursor:pointer}
+#sp96 svg{width:min(86vw,560px);height:auto;overflow:visible}
+#sp96 *{transform-box:fill-box}
+#sp96 .s9wm{font:700 clamp(26px,7vw,40px)/1 'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:.34em;color:#ededf0;margin:6px 0 0 .34em;opacity:0;animation:sp96f .7s 3.15s both}
+#sp96 .s9tg{font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#8e8e98;margin-top:12px;text-transform:uppercase;opacity:0;animation:sp96f .7s 3.4s both}
+#sp96 .s9hc rect{animation:sp96c 4.6s linear both}
+#sp96 .s9pl{transform-origin:center;animation:sp96pop .55s .25s cubic-bezier(.2,1.5,.4,1) both}
+#sp96 .s9cl{transform-origin:center;animation:sp96pop .4s .45s cubic-bezier(.2,1.5,.4,1) both}
+#sp96 .s9cr{transform-origin:center;animation:sp96pop .35s 2.4s cubic-bezier(.2,1.5,.4,1) both}
+#sp96 .s9gh{animation:sp96g 1.7s .9s ease-in-out both}
+#sp96 .s9hx{animation:sp96f .5s .45s both}
+#sp96 .s9cy{animation:sp96in .95s 1.5s cubic-bezier(.2,.8,.3,1) both}
+#sp96 .s9hd{animation:sp96lv .6s 2.65s cubic-bezier(.5,0,.8,.4) both}
+#sp96 .s9rg{transform-origin:center;animation:sp96r .8s 2.42s ease-out both;opacity:0}
+#sp96 .s9gl{animation:sp96gl 1.4s 2.4s ease-out both;opacity:0}
+@keyframes sp96c{0%,10%{width:0}32%,52%{width:112px}66%,100%{width:188px}}
+@keyframes sp96pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sp96g{0%{opacity:0}25%,70%{opacity:.7}100%{opacity:0}}
+@keyframes sp96f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sp96in{from{transform:translateX(200px);opacity:0}18%{opacity:1}to{transform:none;opacity:1}}
+@keyframes sp96lv{to{transform:translateX(230px);opacity:0}}
+@keyframes sp96r{0%{transform:scale(.3);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes sp96gl{0%{opacity:0}30%{opacity:.85}100%{opacity:.4}}
+@keyframes sp96out{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){#sp96 *{animation:none!important;opacity:1!important}#sp96 .s9gh,#sp96 .s9rg,#sp96 .s9hd,#sp96 .s9gl{opacity:0!important}#sp96 .s9hc rect{width:188px}#sp96{animation:sp96out .4s 1.3s both}}
+</style>
+<svg viewBox="0 0 360 200" role="img">
+<defs><clipPath id="sp96pc"><rect width="22" height="92" rx="8"/></clipPath>
+<clipPath class="s9hc" id="sp96hc"><rect x="86" y="50" width="0" height="100"/></clipPath>
+<filter id="sp96b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<g id="sp96pl"><g id="sp96pg" clip-path="url(#sp96pc)"><rect x="0" y="0" width="10.5" height="20" fill="#10b981"/><rect x="11.5" y="0" width="10.5" height="20" fill="#f59e0b"/><rect x="0" y="24" width="10.5" height="20" fill="#f59e0b"/><rect x="11.5" y="24" width="10.5" height="20" fill="#10b981"/><rect x="0" y="48" width="10.5" height="20" fill="#10b981"/><rect x="11.5" y="48" width="10.5" height="20" fill="#f59e0b"/><rect x="0" y="72" width="10.5" height="20" fill="#f59e0b"/><rect x="11.5" y="72" width="10.5" height="20" fill="#10b981"/></g></g></defs>
+<ellipse class="s9gl" cx="180" cy="100" rx="110" ry="34" fill="#10b981" filter="url(#sp96b)"/>
+<g class="s9hx" clip-path="url(#sp96hc)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M118.5,119.9 L120.0,119.5 L121.5,118.9 L123.0,118.0 L124.5,116.9 L126.0,115.6 L127.5,114.1 L129.0,112.5 L130.5,110.6 L132.0,108.7 L133.5,106.6 L135.0,104.5 L136.5,102.2 L138.0,100.0 L139.5,97.8 L141.0,95.5 L142.5,93.4 L144.0,91.3 L145.5,89.4 L147.0,87.5 L148.5,85.9 L150.0,84.4 L151.5,83.1 L153.0,82.0 L154.5,81.1 L156.0,80.5 L157.5,80.1 L159.0,80.0" stroke="#10b981" opacity=".5" stroke-width="6"/><path d="M202.5,119.9 L204.0,119.5 L205.5,118.9 L207.0,118.0 L208.5,116.9 L210.0,115.6 L211.5,114.1 L213.0,112.5 L214.5,110.6 L216.0,108.7 L217.5,106.6 L219.0,104.5 L220.5,102.2 L222.0,100.0 L223.5,97.8 L225.0,95.5 L226.5,93.4 L228.0,91.3 L229.5,89.4 L231.0,87.5 L232.5,85.9 L234.0,84.4 L235.5,83.1 L237.0,82.0 L238.5,81.1 L240.0,80.5 L241.5,80.1 L243.0,80.0" stroke="#10b981" opacity=".5" stroke-width="6"/><path d="M96.0,100.0 L97.5,97.8 L99.0,95.5 L100.5,93.4 L102.0,91.3 L103.5,89.4 L105.0,87.5 L106.5,85.9 L108.0,84.4 L109.5,83.1 L111.0,82.0 L112.5,81.1 L114.0,80.5 L115.5,80.1 L117.0,80.0" stroke="#f59e0b" opacity=".5" stroke-width="6"/><path d="M160.5,119.9 L162.0,119.5 L163.5,118.9 L165.0,118.0 L166.5,116.9 L168.0,115.6 L169.5,114.1 L171.0,112.5 L172.5,110.6 L174.0,108.7 L175.5,106.6 L177.0,104.5 L178.5,102.2 L180.0,100.0 L181.5,97.8 L183.0,95.5 L184.5,93.4 L186.0,91.3 L187.5,89.4 L189.0,87.5 L190.5,85.9 L192.0,84.4 L193.5,83.1 L195.0,82.0 L196.5,81.1 L198.0,80.5 L199.5,80.1 L201.0,80.0" stroke="#f59e0b" opacity=".5" stroke-width="6"/><path d="M244.5,119.9 L246.0,119.5 L247.5,118.9 L249.0,118.0 L250.5,116.9 L252.0,115.6 L253.5,114.1 L255.0,112.5 L256.5,110.6 L258.0,108.7 L259.5,106.6 L261.0,104.5 L262.5,102.2 L264.0,100.0" stroke="#f59e0b" opacity=".5" stroke-width="6"/><g stroke="#ededf0" stroke-opacity=".38" stroke-width="2.5"><line x1="106.5" y1="114.1" x2="106.5" y2="85.9"/><line x1="117.0" y1="120.0" x2="117.0" y2="80.0"/><line x1="127.5" y1="114.1" x2="127.5" y2="85.9"/><line x1="138.0" y1="100.0" x2="138.0" y2="100.0"/><line x1="148.5" y1="85.9" x2="148.5" y2="114.1"/><line x1="159.0" y1="80.0" x2="159.0" y2="120.0"/><line x1="169.5" y1="85.9" x2="169.5" y2="114.1"/><line x1="180.0" y1="100.0" x2="180.0" y2="100.0"/><line x1="190.5" y1="114.1" x2="190.5" y2="85.9"/><line x1="201.0" y1="120.0" x2="201.0" y2="80.0"/><line x1="211.5" y1="114.1" x2="211.5" y2="85.9"/><line x1="222.0" y1="100.0" x2="222.0" y2="100.0"/><line x1="232.5" y1="85.9" x2="232.5" y2="114.1"/><line x1="243.0" y1="80.0" x2="243.0" y2="120.0"/><line x1="253.5" y1="85.9" x2="253.5" y2="114.1"/></g><path d="M96.0,100.0 L97.5,102.2 L99.0,104.5 L100.5,106.6 L102.0,108.7 L103.5,110.6 L105.0,112.5 L106.5,114.1 L108.0,115.6 L109.5,116.9 L111.0,118.0 L112.5,118.9 L114.0,119.5 L115.5,119.9 L117.0,120.0" stroke="#10b981" stroke-width="8"/><path d="M160.5,80.1 L162.0,80.5 L163.5,81.1 L165.0,82.0 L166.5,83.1 L168.0,84.4 L169.5,85.9 L171.0,87.5 L172.5,89.4 L174.0,91.3 L175.5,93.4 L177.0,95.5 L178.5,97.8 L180.0,100.0 L181.5,102.2 L183.0,104.5 L184.5,106.6 L186.0,108.7 L187.5,110.6 L189.0,112.5 L190.5,114.1 L192.0,115.6 L193.5,116.9 L195.0,118.0 L196.5,118.9 L198.0,119.5 L199.5,119.9 L201.0,120.0" stroke="#10b981" stroke-width="8"/><path d="M244.5,80.1 L246.0,80.5 L247.5,81.1 L249.0,82.0 L250.5,83.1 L252.0,84.4 L253.5,85.9 L255.0,87.5 L256.5,89.4 L258.0,91.3 L259.5,93.4 L261.0,95.5 L262.5,97.8 L264.0,100.0" stroke="#10b981" stroke-width="8"/><path d="M118.5,80.1 L120.0,80.5 L121.5,81.1 L123.0,82.0 L124.5,83.1 L126.0,84.4 L127.5,85.9 L129.0,87.5 L130.5,89.4 L132.0,91.3 L133.5,93.4 L135.0,95.5 L136.5,97.8 L138.0,100.0 L139.5,102.2 L141.0,104.5 L142.5,106.6 L144.0,108.7 L145.5,110.6 L147.0,112.5 L148.5,114.1 L150.0,115.6 L151.5,116.9 L153.0,118.0 L154.5,118.9 L156.0,119.5 L157.5,119.9 L159.0,120.0" stroke="#f59e0b" stroke-width="8"/><path d="M202.5,80.1 L204.0,80.5 L205.5,81.1 L207.0,82.0 L208.5,83.1 L210.0,84.4 L211.5,85.9 L213.0,87.5 L214.5,89.4 L216.0,91.3 L217.5,93.4 L219.0,95.5 L220.5,97.8 L222.0,100.0 L223.5,102.2 L225.0,104.5 L226.5,106.6 L228.0,108.7 L229.5,110.6 L231.0,112.5 L232.5,114.1 L234.0,115.6 L235.5,116.9 L237.0,118.0 L238.5,118.9 L240.0,119.5 L241.5,119.9 L243.0,120.0" stroke="#f59e0b" stroke-width="8"/></g>
+<rect class="s9cl" x="84" y="80" width="12" height="40" rx="5" fill="#ededf0"/>
+<rect class="s9cr" x="264" y="80" width="12" height="40" rx="5" fill="#ededf0"/>
+<g transform="translate(62 54)"><g class="s9pl"><use href="#sp96pl"/></g></g>
+<rect class="s9gh" x="277" y="55" width="20" height="90" rx="8" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 5" transform="translate(0 0)"/>
+<circle class="s9rg" cx="287" cy="100" r="30" fill="none" stroke="#10b981" stroke-width="3"/>
+<g class="s9cy"><g transform="translate(276 54)"><use href="#sp96pl"/></g>
+<g class="s9hd">
+<rect x="318" y="84" width="150" height="34" rx="14" fill="#1c1c21"/><rect x="354" y="84" width="9" height="34" fill="#10b981"/>
+<rect x="296" y="86" width="58" height="30" rx="14" fill="#e6c4a0"/>
+<rect x="291" y="70" width="34" height="11" rx="5.5" fill="#e6c4a0"/><rect x="291" y="82" width="38" height="11" rx="5.5" fill="#dcb78f"/><rect x="291" y="94" width="38" height="11" rx="5.5" fill="#e6c4a0"/><rect x="291" y="106" width="34" height="11" rx="5.5" fill="#dcb78f"/>
+</g></g>
+</svg><div class="s9wm">SPARRC</div><div class="s9tg">Clinic · Chennai</div>
+<script>(function(){var e=document.getElementById('sp96');if(!e)return;var s=!!navigator.webdriver||/nosplash/.test(location.search);try{if(sessionStorage.getItem('sp96'))s=true;else sessionStorage.setItem('sp96','1')}catch(x){}
+if(s){e.remove();return}var d=function(){if(e.parentNode)e.remove()};e.addEventListener('click',function(){e.style.transition='opacity .25s';e.style.opacity='0';e.style.pointerEvents='none';setTimeout(d,300)});
+var rm=matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;setTimeout(d,rm?1800:5600)})();</script></div>
 <div id="topbar"><b class="logo">SPARRC</b><span id="who" class="who"></span><span id="sbbadge" class="pill">● Connecting…</span><button id="menubtn" data-set="open" aria-label="Settings" style="display:none">⚙️</button></div><div id="floor" class="floorwrap" style="display:none"></div><header><h1>SPARRC Clinic Wellness &amp; Rehab Tracker</h1><p id="hsub"></p><div id="userbar" class="ub"></div><div id="roles" style="margin-top:8px"></div></header>
 <main id="app"></main>
 <div id="dov" class="dov"></div><aside id="drawer" class="drawer" aria-hidden="true"></aside><div id="modal" class="modal" aria-hidden="true"></div><div id="wbar" class="wbarwrap" style="display:none"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// v95: body.json, body.wasm and deep-anatomy.glb live in the Cache API ('sparrc-3d-v1'): after the first visit they load from local disk with no network round trip
+(function(){try{
+  const C='sparrc-3d-v1',MIN={'body.json':1000,'body.wasm':100000,'deep-anatomy.glb':100000},of=window.fetch.bind(window);
+  const glbOk=b=>new Uint8Array(b,0,4).join()=='103,108,84,70';
+  try{self.caches&&caches.delete('sparrc-deep-v2')}catch(e){}
+  window.fetch=function(inp,init){
+    try{
+      const u=new URL(typeof inp=='string'?inp:inp.url,document.baseURI),leaf=u.pathname.split('/').pop();
+      if(self.caches&&u.origin==location.origin&&MIN[leaf]&&(!init||!init.method||init.method=='GET')){
+        const bypass=!!(init&&init.cache=='reload');
+        return caches.open(C).then(async ca=>{
+          if(!bypass){const hit=await ca.match(u.href);if(hit)return hit}
+          const r=await of(inp,init);
+          if(r.ok){try{const b=await r.clone().arrayBuffer();if(b.byteLength>=MIN[leaf]&&(leaf!='deep-anatomy.glb'||glbOk(b)))await ca.put(u.href,r.clone())}catch(e){}}
+          return r}).catch(()=>of(inp,init));
+      }
+    }catch(e){}
+    return of(inp,init)};
+}catch(e){}})();
+
 //==LOGIC
 const NOW=56, DAYMS=86400000, TODAY=new Date();
 const dateOf=d=>new Date(TODAY.getTime()-(NOW-d)*DAYMS);
@@ -2668,7 +2749,7 @@ function xrSet(){
 }
 function xrUpdate(dt){
   const B=BODY,T=xrSet();B.ga=B.ga||{};let busy=false;const k=RM?1:1-Math.exp(-dt*7);
-  Object.keys(MUSC).forEach(g=>{const tg=(T&&!T.has(g))?(T.deepOnly?.04:.18):1,cur=B.ga[g]==null?1:B.ga[g];let n=cur+(tg-cur)*k;if(Math.abs(tg-n)<.004)n=tg;if(n!==cur){B.ga[g]=n;busy=true}else if(B.ga[g]==null)B.ga[g]=cur});
+  Object.keys(MUSC).forEach(g=>{const tg=(T&&!T.has(g))?(T.deepOnly?.05:.25):1,cur=B.ga[g]==null?1:B.ga[g];let n=cur+(tg-cur)*k;if(Math.abs(tg-n)<.004)n=tg;if(n!==cur){B.ga[g]=n;busy=true}else if(B.ga[g]==null)B.ga[g]=cur});
   return busy;
 }
 // ---- camera physics: time-based inertial damping, eased focus moves
@@ -11838,7 +11919,7 @@ const DP={mode:null,peel:0,sel:null,side:'L',grp:null,step:1,proj:[],glb:'unknow
 function dpRole(){try{if(S.role=='client'||memberNav())return'member';return staffKind()||'doctor'}catch(e){return'member'}}
 function dpCtxKey(){return dpRole()+':'+(S.calOn?'cal':'main')}
 function dpDefault(){const r=dpRole();if(r=='member')return'fast';if(S.calOn)return'deep';return r=='therapy'||r=='doctor'||r=='admin'?'deep':'fast'}   // trainer / rehab / member stay on the fast body
-function dpMode(){const k=dpCtxKey();return DP.pref[k]||dpDefault()}
+function dpMode(){if(dpRole()!='member')return 'deep';const k=dpCtxKey();return DP.pref[k]||dpDefault()}   // v95: doctors, physios and trainers always work on the deep individual-muscle model; members choose
 function dpClient(){return cl(BODY.cid)||cl(S.me)}
 const dpName=id=>DEEP_BY[id].n;
 
@@ -11869,7 +11950,7 @@ function dpFocus(){   // ease the camera to frame the selected muscle and everyt
 function dpCpNow(){const D=DP.sel&&DEEP_BY[DP.sel];if(DP.cp)return DP.cp;if(D&&D.cp)return D.cp;const g=DEEP.find(x=>x.g==DP.grp&&x.cp);return g?g.cp:1}
 function dpSelect(id,side,fromGroup){
   if(!DEEP_BY[id])return;DP.sel=id;if(DEEP_BY[id].cp)DP.cp=DEEP_BY[id].cp;if(side)DP.side=side;DP.grp=DEEP_BY[id].g;DP.step=2;DP.open=true;
-  BODY.sel=DP.grp;   // keep the fast body.wasm model in step with the deep tap
+  BODY.sel=(DP.glb=='ready'&&dpMode()!='deep')?DP.grp:null;   // v95: the group fallback must not light the whole shoulder/arm; the focal glow marks the muscle
   dpFocus();dpHL();BODY.dirty=true;dpRenderDrawer();
 }
 function dpOnGroup(g){   // a plain body.wasm tap
@@ -11900,9 +11981,9 @@ function dpToolbar(){
   const key=[m,DP.peel,DP.glb].join('|');if(tb.dataset.k==key)return;tb.dataset.k=key;
   const note='';
   tb.innerHTML=m=='deep'
-   ?'<div class="dps83"><button data-dp="mode" data-v="deep" class="on">🔬 Deep</button><button data-dp="mode" data-v="fast">⚡ Fast Overview</button></div>'+
+   ?(dpRole()=='member'?'<div class="dps83"><button data-dp="mode" data-v="fast" class="sup95">↩ Superficial View</button></div>':'')+
     '<div class="dpp83" aria-label="Layer peel"><input type="range" min="0" max="2" step="1" value="'+DP.peel+'" id="dpp83" aria-label="Layer peel"><div class="dpl83"><span class="'+(DP.peel==0?'on':'')+'">Superficial</span><span class="'+(DP.peel==1?'on':'')+'">X-Ray Ghost</span><span class="'+(DP.peel==2?'on':'')+'">Deep Only</span></div></div>'+note
-   :'<button class="dpi83" data-dp="mode" data-v="deep">🔬 Inspect Deep Anatomy</button>';
+   :'<button class="dpi83" data-dp="mode" data-v="deep">🔬 View Deep Muscle</button>';
 }
 function chainPills(L,pill,uniq){const u=uniq(L.syn.concat(L.ant));return u.map(x=>pill(x,L.syn.includes(x)?'amb':'cy')).join('')}
 function dpNote(m){
@@ -11945,7 +12026,7 @@ function dpRenderDrawer(){
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-dp]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();
   const a=t.dataset.dp,c=dpClient(),v=t.dataset.v;
-  if(a=='mode'){DP.pref[dpCtxKey()]=v;lsSet(DP_PREF,DP.pref);if(v=='fast')DP.peel=0;if(v=='deep')dpProbe();DP.step=DP.sel?2:1;BODY.dirty=true;const tb=$('#dpt83');if(tb)tb.dataset.k='';dpRenderDrawer();return}
+  if(a=='mode'){if(v=='deep'&&dpRole()=='member'&&!DP.peel)DP.peel=1;DP.pref[dpCtxKey()]=v;lsSet(DP_PREF,DP.pref);if(v=='fast')DP.peel=0;if(v=='deep')dpProbe();DP.step=DP.sel?2:1;BODY.dirty=true;const tb=$('#dpt83');if(tb)tb.dataset.k='';dpRenderDrawer();return}
   if(a=='open'){DP.open=!DP.open;dpRenderDrawer();return}
   if(a=='retry'){DP.glb='unknown';DP.glbErr='';dpProbe();return}
   if(a=='side'){DP.side=v;dpRenderDrawer();BODY.dirty=true;return}
@@ -12022,8 +12103,8 @@ function dpLayout(){
 {const _co=calloutUpdate;calloutUpdate=function(){_co.apply(this,arguments);try{
   const ok=GL.ok&&BODY.cv&&dpEnsure(),stg=ok&&BODY.cv.parentElement,cover=!!(stg&&stg.classList.contains('pan66')&&!stg.classList.contains('wiped'));   // deck covers the body: stay out of the way
   if(ok&&cover){const n=$('#tbr90');if(n)n.style.display='none';const pb=$('#dpb89');if(pb)pb.style.display='none'}
+  if(ok&&dpMode()=='deep'&&DP.glb=='unknown')dpProbe(cover);
   if(!ok||cover){const d=$('#dd83');if(d){d.remove();document.body.classList.remove('dd83on')}return}
-  if(dpMode()=='deep'&&DP.glb=='unknown')dpProbe();
   dpToolbar();dpHL();if(!cover)dpLayout();dpPins(cover);
   const need=!!dpClient()&&(dpMode()=='deep'||!!DP.sel);const d=$('#dd83');if(need!=!!d||(d&&d.dataset.m!=dpMode()+DP.step)){if(d)d.dataset.m=dpMode()+DP.step;dpRenderDrawer();const d2=$('#dd83');if(d2)d2.dataset.m=dpMode()+DP.step}
 }catch(e){DP.err=String(e&&e.message||e)}}}
@@ -12031,19 +12112,18 @@ function dpLayout(){
 // ---- ./deep-anatomy.glb through Three.js (GLTFLoader + DRACOLoader), loaded lazily and cached after the first download.
 // The GLB is drawn with the SAME camera matrix as body.wasm (BODY.vp), scaled to the body's height, centred, feet on the floor.
 // Any failure falls back to lighting up the real body.wasm group meshes (never 2D pins).
-async function dpProbe(){
+async function dpProbe(quiet){
   if(DP.glb!='unknown')return;DP.glb='probe';DP.glbErr='';
-  try{DP.glb='loading';BODY.dirty=true;dpRenderDrawer();await dpGlbLoad();DP.glb='ready'}
+  try{DP.glb='loading';BODY.dirty=true;if(!quiet)dpRenderDrawer();await dpGlbLoad();DP.glb='ready';dpGlbTick()}   // v95: start the draw loop only now that the state is 'ready'
   catch(e){DP.glbErr=String(e&&e.message||e).slice(0,200);DP.glb=(e&&e.code=='ABSENT')?'absent':'failed';if(DP.glb=='failed')console.error('deep-anatomy.glb could not be loaded:',e)}
-  const tb=$('#dpt83');if(tb)tb.dataset.k='';BODY.dirty=true;dpRenderDrawer();
+  const tb=$('#dpt83');if(tb)tb.dataset.k='';BODY.dirty=true;if(!quiet||DP.glb!='ready')dpRenderDrawer();
 }
-async function dpGlbBuf(){
+async function dpGlbBuf(retry){
   const url=new URL('deep-anatomy.glb',document.baseURI).href,ok=b=>b&&b.byteLength>12&&new Uint8Array(b,0,4).join()=='103,108,84,70',absent=m=>{const e=new Error(m);e.code='ABSENT';return e};
-  let ca=null;try{if(self.caches){ca=await caches.open('sparrc-deep-v2');const hit=await ca.match(url);if(hit){const b=await hit.arrayBuffer();if(ok(b))return b;await ca.delete(url)}}}catch(e){}
-  const r=await fetch(url,{cache:'no-cache'});
+  const r=await fetch(url,retry?{cache:'reload'}:undefined);      // served from caches 'sparrc-3d-v1' after the first download
   if(r.status==404||r.status==403)throw absent('HTTP '+r.status);if(!r.ok)throw new Error('HTTP '+r.status);
-  const b=await r.arrayBuffer();if(!ok(b))throw absent('not a GLB file');
-  try{if(ca)await ca.put(url,new Response(b.slice(0),{headers:{'content-type':'model/gltf-binary'}}))}catch(e){}
+  const b=await r.arrayBuffer();
+  if(!ok(b)){try{const ca=await caches.open('sparrc-3d-v1');await ca.delete(url)}catch(e){}if(!retry)return dpGlbBuf(true);throw absent('not a GLB file')}
   return b;
 }
 async function dpImport(){
@@ -12053,18 +12133,27 @@ async function dpImport(){
     const T=await import(CDN+'/build/three.module.js'),G=await import(CDN+'/examples/jsm/loaders/GLTFLoader.js'),D=await import(CDN+'/examples/jsm/loaders/DRACOLoader.js');return{T,GLTFLoader:G.GLTFLoader,DRACOLoader:D.DRACOLoader}}catch(e){errs.push('map '+(e&&e.message||e))}
   throw new Error('Three.js could not be loaded ('+errs.join('; ')+')');
 }
+// v95: the .glb is downloaded and Draco-decoded ONCE per session; every cabin / view mount clones the parsed scene (geometry is shared, materials are cloned per mesh)
+function dpGlbParsed(){
+  const W=window;if(W.__SPARRC_DEEP_GLB_CACHE__&&W.__SPARRC_DEEP_GLB_CACHE__.promise)return W.__SPARRC_DEEP_GLB_CACHE__.promise;
+  const C=W.__SPARRC_DEEP_GLB_CACHE__={promise:null,T:null,scene:null,cls:new Map()};
+  C.promise=(async()=>{
+    const buf=await dpGlbBuf();
+    const{T,GLTFLoader,DRACOLoader}=await dpImport();
+    const ld=new GLTFLoader(),dr=new DRACOLoader();
+    dr.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');dr.setDecoderConfig({type:'js'});ld.setDRACOLoader(dr);
+    const gltf=await new Promise((ok,no)=>ld.parse(buf,'',ok,no)).catch(err=>{console.error('deep-anatomy.glb load error:',err);throw err});
+    try{dr.dispose()}catch(e){}
+    C.T=T;C.scene=gltf.scene;return C})().catch(e=>{if(W.__SPARRC_DEEP_GLB_CACHE__===C)W.__SPARRC_DEEP_GLB_CACHE__=null;throw e});
+  return C.promise;
+}
 async function dpGlbLoad(){
-  const buf=await dpGlbBuf();
-  const{T,GLTFLoader,DRACOLoader}=await dpImport();
-  const ld=new GLTFLoader(),dr=new DRACOLoader();
-  dr.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');dr.setDecoderConfig({type:'js'});ld.setDRACOLoader(dr);
-  const gltf=await new Promise((ok,no)=>ld.parse(buf,'',ok,no)).catch(err=>{console.error('deep-anatomy.glb load error:',err);throw err});
-  try{dr.dispose()}catch(e){}
+  const C=await dpGlbParsed(),T=C.T;
   if(!GL.man||!BODY.cv)throw new Error('body model not ready');
   // body.wasm extents (raw manifest units): the GLB is fitted to the same height, centre and floor
   let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];GL.man.meshes.forEach(m=>{if(!m.bbox)return;for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],m.bbox[0][k]);hi[k]=Math.max(hi[k],m.bbox[1][k])}});
   const wH=hi[1]-lo[1],wcx=(lo[0]+hi[0])/2,wcz=(lo[2]+hi[2])/2;if(!(wH>0))throw new Error('body height unknown');
-  const model=gltf.scene,pivot=new T.Group();pivot.add(model);
+  const model=C.scene.clone(true),pivot=new T.Group();pivot.add(model);
   let bx=new T.Box3().setFromObject(model),sz=bx.getSize(new T.Vector3());
   if(sz.z>sz.y*1.2&&sz.z>=sz.x){model.rotation.x=-Math.PI/2;model.updateMatrixWorld(true);bx.setFromObject(model);sz=bx.getSize(new T.Vector3())}   // Z-up export: stand it up
   model.scale.multiplyScalar(wH/Math.max(sz.y,1e-6));model.updateMatrixWorld(true);
@@ -12075,7 +12164,7 @@ async function dpGlbLoad(){
   cam.matrixAutoUpdate=false;cam.matrixWorldAutoUpdate=false;
   pivot.updateMatrixWorld(true);
   const nodes=[],MUS=/muscle|psoas|iliacus|piriformis|soleus|teres|infraspin|subscap|supraspin|rhomboid|levator|quadratus|tensor_fasci|gluteus|latissimus|trapezius|pectoralis|serratus|deltoid|oblique|rectus|erector|multifid|biceps|triceps|vastus|gastrocnem|sartorius|gracilis|adductor|semi(mem|ten)|splenius|sternocleido|longissimus|iliocostalis/,CON=/fascia|retinacul|septum|bursa|sheath|ligament|aponeuro|tendon_sheath/;
-  pivot.traverse(o=>{if(!o.isMesh)return;const nm=o.name.toLowerCase().replace(/[^a-z0-9]+/g,'_'),plan=/plantar_(aponeurosis|fascia)/.test(nm),skip=CON.test(nm)&&!/thoracolumbar/.test(nm)&&!plan,D=skip?null:DEEP.find(d=>d.k.test(nm));
+  pivot.traverse(o=>{if(!o.isMesh)return;const nm=o.name.toLowerCase().replace(/[^a-z0-9]+/g,'_'),plan=/plantar_(aponeurosis|fascia)/.test(nm),skip=CON.test(nm)&&!/thoracolumbar/.test(nm)&&!plan,D=skip?null:(C.cls.has(nm)?C.cls.get(nm):(C.cls.set(nm,DEEP.find(d=>d.k.test(nm))||null),C.cls.get(nm))),outer=!skip&&OUTER95.test(nm);
     const side=/(^|_)([eo][0-9]*)?(l|left)(_|$)/.test(nm)?'L':/(^|_)([eo][0-9]*)?(r|right)(_|$)/.test(nm)?'R':(o.getWorldPosition(new T.Vector3()).x-wcx>=0?'L':'R');
     const oc=o.material&&o.material.color?o.material.color.clone():new T.Color(0xb4574a);
     // v90: every mesh gets its OWN material (a clone of the original), so emissive and opacity are per muscle, never shared across a group
@@ -12083,7 +12172,7 @@ async function dpGlbLoad(){
     if(!mt||!mt.emissive)mt=new T.MeshStandardMaterial({color:oc,roughness:.85,metalness:0});
     mt.transparent=true;mt.opacity=0;mt.emissive.set(0x000000);mt.emissiveIntensity=0;mt.side=T.DoubleSide;mt.depthWrite=false;o.material=mt;o.visible=false;o.frustumCulled=false;
     const clean=nm.replace(/(^|_)([eo][0-9]*)?(l|r|left|right)$/,'').replace(/^_+|_+$/g,''),isMus=!skip&&MUS.test(nm),eid=D?D.id:(isMus&&clean?'z_'+clean:null);
-    nodes.push({o,id:eid,key:clean,side,tier:D?(D.dp?'deep':'sup'):(isMus?'sup':'ctx'),dyn:!D&&!!eid,a:0})});
+    nodes.push({o,id:eid,key:clean,side,tier:outer?'sup':D?(D.dp?'deep':'sup'):(isMus?'sup':'ctx'),outer,pick:true,rc:o.raycast,dyn:!D&&!!eid,a:0})});
   const cv=document.createElement('canvas');cv.id='dpg83';cv.className='dpglb83';BODY.cv.parentElement.appendChild(cv);
   const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   DP.G={T,R,sc,cam,cv,nodes,H:wH,y0:lo[1],arcs:new T.Group(),sig:'',rc:new T.Raycaster(),t:performance.now()};sc.add(DP.G.arcs);
@@ -12105,19 +12194,35 @@ function dpGlbTap(e){
   const r=B.cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=-((e.clientY-r.top)/r.height)*2+1,inv=G.cam.projectionMatrixInverse,T=G.T;
   const n=new T.Vector3(x,y,-1).applyMatrix4(inv),f=new T.Vector3(x,y,1).applyMatrix4(inv);
   G.rc.ray.origin.copy(n);G.rc.ray.direction.copy(f).sub(n).normalize();
-  const hit=G.rc.intersectObjects(G.nodes.filter(q=>q.id&&q.o.visible).map(q=>q.o),false)[0];
+  const hit=G.rc.intersectObjects(G.nodes.filter(q=>q.id&&q.o.visible&&q.pick!==false).map(q=>q.o),false)[0];
   if(hit){const q=G.nodes.find(z=>z.o===hit.object);if(q){B.drag=null;e.stopImmediatePropagation();if(!DEEP_BY[q.id])dpRegDyn(q);dpSelect(q.id,q.side)}}
 }
+const OUTER95=/trapez|latissimus|delto|pectoralis_major|pec_major|rectus_abdominis|external_oblique|gluteus_maximus|rectus_femoris|gastrocnem/;
 function dpGlbPeel(){}
-function dpGlbDrop(){const G=DP.G;if(G){try{G.tapCv&&G.tapCv.removeEventListener('pointerup',dpGlbTap,true)}catch(e){}try{G.cv.remove();G.R.dispose()}catch(e){}}DP.G=null;DP.glb='unknown';if(BODY.cv){BODY.cv.style.opacity='';BODY.cv.style.visibility=''}}
+function dpGlbDrop(){const G=DP.G;if(G){try{G.tapCv&&G.tapCv.removeEventListener('pointerup',dpGlbTap,true)}catch(e){}try{G.cv.remove();G.R.dispose()}catch(e){}try{G.nodes.forEach(n=>{n.o.raycast=n.rc;n.o.material&&n.o.material.dispose&&n.o.material.dispose()})}catch(e){}}DP.G=null;DP.glb='unknown';if(BODY.cv){BODY.cv.style.opacity='';BODY.cv.style.visibility=''}}
 // v90: ONLY the exact selected mesh (id + side) is lit. Linked chain muscles stay visible but neutral, and untagged muscles never inherit their group's colour.
-function dpLightNodes(nodes,c,I,pk,k,tt){
+// v96: with nothing tapped, the muscle group the plan is working on right now (e.g. "Lats Today") glows softly on the body
+function dpAuto96(c){try{if(DP.sel||!c)return null;const g=tm75(c);return g?new Set([g]):null}catch(e){return null}}
+function dpLightNodes(nodes,c,I,pk,k,tt,ag){
   const role=n=>{if(!I||!n.id)return null;if(I.pri[0]==n.id&&I.pri[1]==n.side)return'pri';if(I.syn.concat(I.ant).some(p=>p[0]==n.id&&p[1]==n.side))return'lnk';return null};
-  nodes.forEach(n=>{const rl=role(n),m=n.o.material;let tg=n.tier=='deep'?(pk==0?(rl?.7:0):1):n.tier=='sup'?(pk==0?1:pk==1?.14:0):(pk==1?.06:0);
+  const noop=()=>{};
+  nodes.forEach(n=>{const rl=role(n),m=n.o.material;
+    // Layer Peel targets: Superficial / X-Ray Ghost (.25) / Deep Only (.05, not tappable)
+    let tg=n.tier=='deep'?(pk==0?(rl?.7:0):1):n.tier=='sup'?(pk==0?1:pk==1?.25:.05):(pk==1?.06:0);
     if(rl=='pri')tg=Math.max(tg,.96);else if(rl=='lnk')tg=Math.max(tg,.5);
-    n.a+=(tg-n.a)*k;if(Math.abs(tg-n.a)<.01)n.a=tg;n.o.visible=n.a>.02;m.opacity=n.a;m.depthWrite=n.a>.65;m.depthTest=!(n.tier=='deep'&&rl&&pk==0);
+    n.a+=(tg-n.a)*k;if(Math.abs(tg-n.a)<.01)n.a=tg;
+    n.o.visible=n.a>.02;m.transparent=true;m.opacity=n.a;
+    m.depthWrite=n.a>.65&&!(n.tier=='sup'&&pk>0&&rl!='pri');
+    m.depthTest=!(n.tier=='deep'&&rl&&pk==0);
+    n.pick=tg>=.2;n.o.raycast=n.pick?n.rc:noop;          // a faded outer layer can never swallow a tap meant for the muscle underneath
     if(rl=='pri'){const e=c?dmEff(c,I.pri[0],I.pri[1]):{fl:0,pain:0};m.emissive.setRGB(...dpPriCol(c,e));m.emissiveIntensity=.9+.35*Math.sin(tt*4.5)}
-    else if(n.id&&c&&DEEP_BY[n.id]){const e=dmEff(c,n.id,n.side);if(e.own){m.emissive.set(dmCol(e));m.emissiveIntensity=.14}else m.emissiveIntensity=0}
+    else if(n.id&&c&&DEEP_BY[n.id]){
+      const e=dmEff(c,n.id,n.side);
+      if(e.own){const r=dmRaw(c,n.id,n.side).role;
+        if(r=='pri'||r=='sec'){m.emissive.setRGB(...(r=='pri'?DP_C.em:DP_C.syn));m.emissiveIntensity=.55}
+        else{m.emissive.set(dmCol(e));m.emissiveIntensity=.14}}
+      else if(ag&&n.tier!='deep'&&ag.has(DEEP_BY[n.id].g)){m.emissive.setRGB(...DP_C.em);m.emissiveIntensity=.5+.15*Math.sin(tt*3)}
+      else m.emissiveIntensity=0}
     else m.emissiveIntensity=0});
 }
 function dpGlbTick(){
@@ -12129,7 +12234,7 @@ function dpGlbTick(){
     const w=B.W,h=B.H;if(G.cv.width!=Math.round(w*B.dpr)||G.cv.height!=Math.round(h*B.dpr)){G.R.setPixelRatio(B.dpr);G.R.setSize(w,h,false)}
     G.cam.projectionMatrix.fromArray(B.vp);G.cam.projectionMatrixInverse.copy(G.cam.projectionMatrix).invert();G.cam.matrixWorld.identity();G.cam.matrixWorldInverse.identity();   // exactly body.wasm's camera
     const c=dpClient(),I=dpInvolved(),k=1-Math.exp(-dt*8),T=G.T,pk=DP.peel,tt=now/1000;
-    dpLightNodes(G.nodes,c,I,pk,k,tt);
+    dpLightNodes(G.nodes,c,I,pk,k,tt,I?null:dpAuto96(c));
     // soft 3D links from the driver to its compensators / antagonists (rebuilt only when the selection changes)
     const sig=I?[DP.sel,DP.side].join('|'):'';
     if(sig!=G.sig){G.sig=sig;while(G.arcs.children.length){const o=G.arcs.children.pop();o.geometry.dispose();o.material.dispose()}
@@ -12154,8 +12259,10 @@ dpDefault=function(){const r=dpRole();if(r=='member')return'fast';if(dpCal())ret
 DP_C.em=[.06,.72,.50];
 const dmRaw=(c,id,sd)=>((dmGet(c).dm[id])||{})[sd]||{};
 function dpPriCol(c,e){const r=dmRaw(c,DP.sel,DP.side).role;
-  if(!dpCal()){if(r=='pri')return DP_C.em;if(r=='sec')return DP_C.syn}
-  return(e.fl||e.pain>=4)?DP_C.pri:DP_C.priA}
+  if(r=='sec')return DP_C.syn;                               // Secondary / chain: soft amber
+  if(e.fl||e.pain>=4)return DP_C.pri;                        // Primary driver with a flag or pain: red
+  if(r=='pri')return DP_C.em;                                // Primary worked: emerald
+  return dpCal()?DP_C.priA:DP_C.em}
 {const _ds=dmSet;dmSet=function(c,id,side,patch){const r=_ds.apply(this,arguments);
   if(patch&&['role','lv','pre','post','mod','fl','pain'].some(k=>k in patch))DP89.sess.add(c.id+'|'+id+'|'+side);try{const m=$('#nwmx');if(m&&S.nw&&S.nw.cid==c.id)m.outerHTML=nwMatrix(c)}catch(e){}return r}}
 
@@ -12330,7 +12437,7 @@ function tourStepsV5(mode){
       [.62,()=>{st.sel='#dpb89 .pp89'}],
       [.8,()=>{st.sel='#dd83 .dpcol'}]])}};
   const S4={id:4,t:'Floor 2 Guardrails & Free Open Exercise Demos',sel:'#bc',
-    x:'On the gym floor the fast body model stays in step with the deep tags in both directions: tap a group on either model and the other follows. The L1 to L5 safety lock caps the level when pain is high, so a painful muscle cannot be pushed past what is safe. Every exercise carries a See Video button that opens the unlimited Free Open Library with dual-frame form demonstrations.',
+    x:'On the gym floor you tag individual deep muscles directly on the 3D model. The L1 to L5 safety lock caps the level when pain is high, so a painful muscle cannot be pushed past what is safe. Every exercise carries a See Video button that opens the unlimited Free Open Library with dual-frame form demonstrations.',
     go(){tourDpReset();if(!S.tourPref)S.tourPref=JSON.parse(JSON.stringify(DP.pref));floor(tourTmp())},
     after(){const st=this;S.hud='peek';try{hudSet('peek')}catch(e){}try{wipe70(true)}catch(e){}const c=tourTmp();tourBeats(st,[
       [.12,()=>{clickIf('[data-dp=mode][data-v=fast]');try{selectMuscle('lats')}catch(e){}st.sel='#bc'}],
@@ -12451,7 +12558,7 @@ const RT_STEPS={
   {p:'C',t:'Approve recalibration and level progression',x:'A mid-cycle recalibration needs your approval. Approving it unlocks the next level, for example L1 to L3, for Floor 2 conditioning.',sel:rtDoorSel(/Recalibration Sign-Offs/),go:rtHub}],
  therapy:[
   {p:'A',t:'Sign in to your Floor 1 hub',x:'Sign in with mfr@sparrc.in, or use Evaluator Demo Mode. Your hub lists your cabin and today’s patients.',sel:'#topbar',go:rtHub},
-  {p:'A',t:'Your MFR cabin and default view',x:'Enter Active Treatment Cabin opens your patients. The deep anatomy model is your default view, with Inspect Deep Anatomy and Fast Overview in the top toolbar next to Full Anatomy and Focus X-Ray.',sel:rtDoorSel(/Enter Active Treatment/),go:rtHub},
+  {p:'A',t:'Your MFR cabin and default view',x:'Enter Active Treatment Cabin opens your patients. The deep individual-muscle model is always your working view, with the Layer Peel slider (Superficial, X-Ray Ghost, Deep Only) next to Full Anatomy and Focus X-Ray.',sel:rtDoorSel(/Enter Active Treatment/),go:rtHub},
   {p:'B',t:'Open a patient and peel the outer muscles',x:'Open the patient, wipe the card deck down to reveal the body, then drag Layer Peel from Superficial to Deep Only.',sel:'#bc',go:async()=>{await rtDoor(/Enter Active Treatment/)();rtCabin();tourPeelSafe(1)}},
   {p:'B',t:'Tap the muscle you treat: Primary Worked',x:'Tap the muscle on the 3D body, then Primary Worked. It glows emerald. Step Pre to Post tightness, for example 8 to 3, and pick MFR or PIR.',sel:'#dd83 .tg89',go:()=>{try{dpSelect('teres','L')}catch(e){}setTimeout(()=>{rtClick('#dd83 [data-d89=role][data-v=pri]');for(let i=0;i<3;i++)rtClick('#dd83 [data-d89=pre][data-v="1"]');for(let i=0;i<5;i++)rtClick('#dd83 [data-d89=post][data-v="-1"]');rtClick('#dd83 [data-d89=mod][data-v=MFR]')},500)}},
   {p:'B',t:'Tag the chain with Hyper-Linked Muscles',x:'Tap a linked-muscle chip to select it, then Secondary / Chain. Each chip appears once, so the chain stays clean.',sel:'#dd83 .lk'},
@@ -12463,7 +12570,7 @@ const RT_STEPS={
   {p:'A',t:'Sign in to your Floor 2 Rehab hub',x:'Sign in with rehab@sparrc.in or use Evaluator Demo Mode. The hub shows incoming handovers, the Gym Floor and Month-End Assessments.',sel:'#topbar',go:rtHub},
   {p:'A',t:'Your roster and the L1 to L5 locks',x:'Start Gym Floor Rehab opens your roster. Each patient carries the doctor’s L1 to L5 levels, and pain caps those levels automatically.',sel:rtDoorSel(/Start Gym Floor Rehab/),go:rtHub},
   {p:'B',t:'Accept incoming handovers',x:'The incoming handovers banner lists Floor 1 patients waiting for you. Open one to read the therapist’s note and the kinetic chain.',sel:()=>[...document.querySelectorAll('#app *')].find(e=>/incoming handover/i.test(e.textContent)&&e.children.length<4&&e.getClientRects().length),go:rtHub},
-  {p:'B',t:'Read the synced deep-muscle flags',x:'The fast body model glows by region and matches the deep tags. Tap Inspect Deep Anatomy to see the exact muscle.',sel:'#bc',go:async()=>{await rtDoor(/Start Gym Floor Rehab/)();rtCabin()}},
+  {p:'B',t:'Read the synced deep-muscle flags',x:'Flagged muscles glow on the deep model. Tap one to see the exact muscle and its side.',sel:'#bc',go:async()=>{await rtDoor(/Start Gym Floor Rehab/)();rtCabin()}},
   {p:'B',t:'Assign L1 to L5 drills with form demos',x:'Pick corrective drills at the right level. Every exercise has a See Video button with dual-frame form demonstrations from the Free Open Library.',sel:'.vv84,#wsheet'},
   {p:'B',t:'Log session tolerance',x:'After each set tap Clean, +Load, Drift or Pain. A Pain tap flags the patient for the physio and doctor.',sel:rtDoorSel(/Clean|Pain/)},
   {p:'C',t:'Month-End Assessments',x:'Re-test Posture, Strength and Range of Motion each month. The Wellness Index updates and the case sheet writes itself.',sel:rtDoorSel(/Month-End Assessments/),go:rtHub},
@@ -12472,7 +12579,7 @@ const RT_STEPS={
   {p:'A',t:'Sign in to your coaching hub',x:'Sign in with trainer@sparrc.in or use Evaluator Demo Mode. Start Gym Floor Coaching is your daily door.',sel:rtDoorSel(/Start Gym Floor Coaching/),go:rtHub},
   {p:'A',t:'The swipe deck and the L1 to L5 safety locks',x:'Your clients sit in a horizontal swipe deck. Each exercise respects the L1 to L5 level the doctor set, and pain caps it further.',sel:rtDoorSel(/Start Gym Floor Coaching/),go:rtHub},
   {p:'B',t:'Run 3 to 4 clients from the deck',x:'Swipe sideways between clients on the floor. Tap a client to open the live 3D body and their workout.',sel:'.fcs,#fcs',go:async()=>{await rtDoor(/Start Gym Floor Coaching/)();rtCabin()}},
-  {p:'B',t:'Watch the regional glow alerts',x:'On the fast body model, regions glow when a muscle is flagged, so you see at a glance where to take care.',sel:'#bc'},
+  {p:'B',t:'Watch the regional glow alerts',x:'On the 3D body, a muscle glows when it is flagged, so you see at a glance where to take care.',sel:'#bc'},
   {p:'B',t:'Log sets with one tap',x:'Use Clean, +Load, Drift or Pain after each set. One tap each, no typing.',sel:rtDoorSel(/Clean|Drift/)},
   {p:'B',t:'Raise Pain or Drift instantly',x:'If discomfort appears, tap Pain or Drift. The flag goes onto the patient’s record where the physio and doctor see it.',sel:rtDoorSel(/Pain/)},
   {p:'C',t:'Track consistency and streaks',x:'Each client card shows the day counter and streak. Use them to spot who is slipping before it shows up in results.',sel:'.fcs,#fcs'},
@@ -12761,6 +12868,10 @@ function fd93(){
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{rail93();hub93();fd93()}catch(e){console.error('v93',e)}return r}}
 addEventListener('resize',()=>{try{rail93()}catch(e){}});
 
+
+// v95: parse the deep model in the background once the staff are signed in, so the first cabin opens instantly
+{let w95=false;const _r=render;render=function(){const r=_r.apply(this,arguments);try{
+  if(!w95&&AUTH.gate=='app'&&navigator.onLine!==false&&!(navigator.connection&&navigator.connection.saveData)&&S.role!='client'){w95=true;setTimeout(()=>{try{dpGlbParsed().catch(()=>{})}catch(e){}},3500)}}catch(e){}return r}}
 // ================= v84 · "▶ See Video" next to every exercise, in every role and screen =================
 // One scanner finds exercise rows wherever they are drawn (library, 3D plan picker + weekly plan, workout bubbles, floor cards, body drill list)
 // and adds a button that opens the same video resolver as the exercise sheet (SPARRC clip, cached link, live lookup, or guided form card).
